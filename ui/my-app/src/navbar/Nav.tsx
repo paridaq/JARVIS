@@ -1,18 +1,43 @@
+import { useEffect } from "react";
 
 
 const Navbar = () => {
+
+  useEffect(()=>{
+    getdetails();
+  },[])
+  const getdetails = async()=>{
+    try{
+    const response =await fetch("http://localhost:8080/oauth2/me", {
+      credentials: "include",
+    });
+      const result = await response.json();
+    if(response.ok){
+    
+      localStorage.setItem("name",result.name)
+    }
+   
+    console.log(result);
+    }catch{
+      console.log("failed to fetch the details"
+      )
+    }
+  }
+
   return (
     <nav style={styles.navbar}>
       <div style={styles.logo}>
         <a href="/" style={styles.logoLink}>J.A.R.V.I.S.</a>
       </div>
-
+      <div>
+        
+      </div>
      
 
       <div style={styles.userActions}>
         <a href="/login" style={styles.actionLink}>SignIn</a>
         <a href="/register" style={styles.actionLink}>SignUp</a>
-        <a href="loginwithgoogle" style={styles.actionLink}>Login with google</a>
+        <a href="http://localhost:8080/oauth2/authorization/google" style={styles.actionLink}>Login with google</a>
       </div>
     </nav>
   );

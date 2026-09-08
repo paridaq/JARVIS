@@ -1,6 +1,12 @@
 
 
 function Register(){
+    
+
+
+    const register=()=>{
+        
+    }
 
 
 

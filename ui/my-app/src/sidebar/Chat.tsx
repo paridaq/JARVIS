@@ -12,6 +12,11 @@ function Chat() {
   ]);
   const [input, setInput] = useState('');
 
+  // const anlyzeMessage =async()=>{
+  //    const
+
+  // }
+
   const sendMessage = (e: React.FormEvent) => {
     e.preventDefault();
     if (input.trim()) {
@@ -39,6 +44,7 @@ function Chat() {
     <div style={styles.chatContainer}>
       <div style={styles.chatHeader}>
         <h3>Chat Assistant</h3>
+        <h2>hello! How can I assist  you  today??</h2>
       </div>
       <div style={styles.messagesContainer}>
         {messages.map(message => (
